@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Premium - Mohammad Ainur Rofik</title>
+    <style>
+        :root {
+            --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+            --glass-white: rgba(255, 255, 255, 0.08);
+            --border-light: rgba(255, 255, 255, 0.12);
+            --glow-cyan: #00d2ff;
+            --glow-purple: #9100ff;
+        }
+
+        /* Background Lembayung Mengalir */
+        body {
+            font-family: var(--ios-font);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: #ffffff;
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #4831d4, #9100ff, #00d2ff);
+            background-size: 400% 400%;
+            animation: flowBackground 15s ease infinite;
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        @keyframes flowBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .iphone-frame {
+            width: 100%;
+            max-width: 450px; 
+            background: rgba(0, 0, 0, 0.2);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 100px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* EFEK BLUR ATAS & BAWAH */
+        .header-ios-top, .header-ios-bottom {
+            position: sticky;
+            z-index: 1000;
+            height: 35px;
+            width: 100%;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .header-ios-top { 
+            top: 0; 
+            border-bottom: 0.5px solid var(--border-light); 
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+        .header-ios-bottom { 
+            bottom: 0; 
+            border-top: 0.5px solid var(--border-light); 
+            mask-image: linear-gradient(to top, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, black 40%, transparent 100%);
+        }
+
+        .scroll-content {
+            padding: 0 20px 20px 20px;
+            margin-top: -10px;
+            scroll-behavior: smooth;
+        }
+
+        /* PROFIL */
+        .profile-section {
+            text-align: center;
+            margin-bottom: 12px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-img-container {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.5);
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .profile-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .profile-section h1 { 
+            font-size: 1.35rem; 
+            margin: 8px 0 2px 0; 
+            font-weight: 700; 
+            letter-spacing: -0.5px;
+        }
+
+        /* KARTU KONTAK - Times New Roman & Italic */
+        .contact-card {
+            text-align: center;
+            margin-bottom: 15px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 0.88rem;
+            line-height: 1.3;
+            padding: 10px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 15px;
+            border: 0.5px solid var(--border-light);
+            font-style: italic;
+        }
+
+        .section-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 15px 0 5px 8px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* KOTAK KACA SIMETRIS DENGAN DUA BAR CAHAYA */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 0.5px solid var(--border-light);
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Bar Cahaya Halus Kiri (Cyan) */
+        .glass-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 15%;
+            height: 70%;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, var(--glow-cyan), transparent);
+            box-shadow: 2px 0 12px var(--glow-cyan);
+            border-radius: 0 10px 10px 0;
+            opacity: 0.7;
+        }
+
+        /* Bar Cahaya Halus Kanan (Purple) */
+        .glass-box::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 15%;
+            height: 70%;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, var(--glow-purple), transparent);
+            box-shadow: -2px 0 12px var(--glow-purple);
+            border-radius: 10px 0 0 10px;
+            opacity: 0.7;
+        }
+
+        .main-summary {
+            font-size: 0.88rem;
+            line-height: 1.4;
+            margin: 0;
+            text-align: justify;
+            text-justify: inter-word;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .entry {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 0.5px solid rgba(255,255,255,0.05);
+        }
+
+        .entry:last-child { border: none; margin-bottom: 0; padding-bottom: 0; }
+        .entry-title { font-weight: 700; font-size: 0.92rem; color: #fff; }
+        .entry-sub { font-size: 0.82rem; opacity: 0.8; margin-top: 2px; display: block; text-align: justify; line-height: 1.3; }
+        .entry-date { font-size: 0.7rem; opacity: 0.4; margin-top: 3px; display: block; }
+
+        .tag-container { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border: 0.5px solid var(--border-light);
+        }
+
+        /* Penyesuaian Desktop dan Rotasi */
+        @media (min-width: 768px) {
+            body { padding: 15px 0; align-items: center; }
+            .iphone-frame { 
+                border-radius: 35px; 
+                border: 8px solid rgba(255, 255, 255, 0.05); 
+                max-height: 95vh; 
+                overflow-y: auto; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="iphone-frame">
+    <header class="header-ios-top"></header>
+
+    <div class="scroll-content">
+        <div class="profile-section">
+            <div class="profile-img-container">
+                <img src="https://i.postimg.cc/jC36Hwy4/MYXJ-20250512094655761-save.jpg" alt="Mohammad Ainur Rofik">
+            </div>
+            <h1>Mohammad Ainur Rofik</h1>
+        </div>
+
+        <div class="contact-card">
+            📍 Brebes, Indonesia | 📞 +62 857 2723 8201<br>
+            ✉️ mhmmdrfik2909@gmail.com
+        </div>
+
+        <div class="section-label">Profil Profesional</div>
+        <div class="glass-box">
+            <p class="main-summary">
+                Saya adalah lulusan SMK An Nur Slawi tahun 2025 dengan konsentrasi keahlian Akuntansi Keuangan dan Lembaga. Memiliki dedikasi tinggi untuk terus belajar dan berkembang, saya dikenal sebagai pribadi yang berorientasi pada detail, memiliki kemampuan manajemen waktu yang efektif, serta pengalaman kepemimpinan yang solid.
+            </p>
+        </div>
+
+        <div class="section-label">Pendidikan</div>
+        <div class="glass-box">
+            <div class="entry">
+                <span class="entry-title">SMK An Nur Slawi</span>
+                <span class="entry-sub">Akuntansi Keuangan dan Lembaga</span>
+                <span class="entry-date">2022 — 2025</span>
+            </div>
+            <div class="entry">
+                <span class="entry-title">PP Assalafiyah</span>
+                <span class="entry-sub">Pondok Pesantren Assalafiyah Brebes</span>
+                <span class="entry-date">2020 — 2022</span>
+            </div>
+        </div>
+
+        <div class="section-label">Pengalaman Kerja</div>
+        <div class="glass-box">
+            <div class="entry">
+                <span class="entry-title">Kitchen Staff & Ketua Konsumsi</span>
+                <span class="entry-sub">Mengelola operasional logistik konsumsi di Warung Sate Pengasuh Pesantren secara efisien dan tepat waktu.</span>
+            </div>
+            <div class="entry">
+                <span class="entry-title">PKL — Balai Desa Kalisapu</span>
+                <span class="entry-sub">Melaksanakan tugas pelayanan administrasi dokumen kependudukan secara profesional dan teliti.</span>
+            </div>
+            <div class="entry">
+                <span class="entry-title">Waiter — Cempe Lemu Tegal</span>
+                <span class="entry-sub">Memberikan pelayanan pelanggan terbaik dan memastikan kepuasan konsumen.</span>
+            </div>
+        </div>
+
+        <div class="section-label">Keahlian</div>
+        <div class="tag-container">
+            <span class="tag">Manajemen Waktu</span>
+            <span class="tag">Kepemimpinan</span>
+            <span class="tag">Detail Oriented</span>
+            <span class="tag">Administrasi</span>
+            <span class="tag">Pelayanan Pelanggan</span>
+        </div>
+    </div>
+
+    <footer class="header-ios-bottom"></footer>
+</div>
+
+</body>
+</html>
